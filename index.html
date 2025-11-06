@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RTD Sensor Temperature Monitor</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(135deg, #a2d2ff, #bde0fe);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #222;
+      margin-top: 60px;
+    }
+    h1 {
+      color: #023047;
+    }
+    #temperature {
+      font-size: 3em;
+      color: #e63946;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #219ebc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #0077b6;
+    }
+  </style>
+</head>
+<body>
+  <h1>RTD Sensor Temperature Monitor</h1>
+  <p>Real-time temperature reading from Arduino</p>
+  <div id="temperature">-- °C</div>
+  <button onclick="getTemperature()">Refresh</button>
+
+  <script>
+    async function getTemperature() {
+      try {
+        const response = await fetch("/temperature");  // Arduino serves data at /temperature
+        const data = await response.text();
+        document.getElementById("temperature").innerText = data + " °C";
+      } catch (error) {
+        document.getElementById("temperature").innerText = "Error reading data!";
+      }
+    }
+
+    // Auto-refresh every 2 seconds
+    setInterval(getTemperature, 2000);
+  </script>
+</body>
+</html>
